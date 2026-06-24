@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Home · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title="Home" subtitle="Your feed will live here." %}
+
+{% include "partials/empty_state.html" with emoji="📰" heading="Feed coming in Sprint 6" note="Once you follow people, their cooks will show up here in a chronological feed." %}
+{% endblock %}

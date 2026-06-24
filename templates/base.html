@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Simmer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'core:landing' %}">🍳 Simmer</a>
+            <nav class="main-nav">
+                <a href="{% url 'core:home' %}" class="{% if request.path == '/home/' %}active{% endif %}">Home</a>
+                <a href="{% url 'core:search' %}" class="{% if request.path == '/search/' %}active{% endif %}">Search</a>
+                <a href="{% url 'core:profile' %}" class="{% if request.path == '/profile/' %}active{% endif %}">Profile</a>
+                <a href="{% url 'core:settings' %}" class="{% if request.path == '/settings/' %}active{% endif %}">Settings</a>
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="container site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>Simmer · Sprint 0 skeleton · for development only</span>
+        </div>
+    </footer>
+</body>
+</html>

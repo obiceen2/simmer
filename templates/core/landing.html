@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Simmer · Cook, log, rank{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Cook it. Log it. Rank it.</h1>
+    <p class="hero-sub">
+        Simmer is where you track the meals you actually cook, build personal
+        category rankings, and follow friends to see what they're making.
+    </p>
+    <div class="hero-actions">
+        {# Auth lands in Sprint 1 — these are placeholders for now. #}
+        <a class="btn btn-primary" href="{% url 'core:home' %}">Sign Up</a>
+        <a class="btn btn-secondary" href="{% url 'core:home' %}">Log In</a>
+    </div>
+    <p class="hero-note">Sign up / log in are placeholders until Sprint 1.</p>
+</section>
+
+<section class="feature-grid">
+    {% include "partials/card.html" with card_title="Discover recipes" card_body="Search and browse by category." card_href="/search/" %}
+    {% include "partials/card.html" with card_title="Log your cooks" card_body="Record what you made with photos and notes." card_href="/profile/" %}
+    {% include "partials/card.html" with card_title="Rank favorites" card_body="Beli-style rankings per food category." card_href="/profile/" %}
+</section>
+{% endblock %}

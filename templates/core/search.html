@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Search · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title="Search" subtitle="Find recipes to cook." %}
+
+<form class="search-bar" onsubmit="return false;">
+    <input type="search" placeholder="Search recipes (coming in Sprint 2)" disabled>
+    <button class="btn btn-primary" disabled>Search</button>
+</form>
+
+{% if recipes %}
+<p class="muted">Sample recipes from seed data:</p>
+<div class="feature-grid">
+    {% for recipe in recipes %}
+    {% include "partials/card.html" with card_title=recipe.title card_body=recipe.cuisine card_href=recipe.get_absolute_url|default:"" %}
+    {% endfor %}
+</div>
+{% else %}
+{% include "partials/empty_state.html" with emoji="🔎" heading="Recipes coming in Sprint 2" note="Run 'python manage.py seed_data' to populate sample recipes." %}
+{% endif %}
+{% endblock %}

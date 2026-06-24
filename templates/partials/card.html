@@ -1,0 +1,7 @@
+{% comment %}Reusable card. Params: card_title, card_body (optional), card_href (optional).{% endcomment %}
+<div class="card">
+    {% if card_href %}<a class="card-link" href="{{ card_href }}">{% endif %}
+    <h3 class="card-title">{{ card_title }}</h3>
+    {% if card_body %}<p class="card-body">{{ card_body }}</p>{% endif %}
+    {% if card_href %}</a>{% endif %}
+</div>

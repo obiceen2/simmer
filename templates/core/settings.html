@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Settings · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title="Settings" subtitle="Account controls (built in Sprints 7 & 9)." %}
+
+<ul class="settings-list">
+    <li><span>Change email</span><span class="badge">Sprint 9</span></li>
+    <li><span>Change password</span><span class="badge">Sprint 9</span></li>
+    <li><span>Delete account</span><span class="badge">Sprint 9</span></li>
+    <li><span>Public / private profile</span><span class="badge">Sprint 7</span></li>
+    <li><span>Notification settings</span><span class="badge">Sprint 7</span></li>
+    <li><span>Blocked users</span><span class="badge">Sprint 7</span></li>
+</ul>
+{% endblock %}

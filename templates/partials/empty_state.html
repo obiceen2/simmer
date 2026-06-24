@@ -1,0 +1,6 @@
+{% comment %}Reusable empty state. Params: emoji, heading, note (optional).{% endcomment %}
+<div class="empty-state">
+    <div class="empty-emoji">{{ emoji|default:"🚧" }}</div>
+    <h2>{{ heading }}</h2>
+    {% if note %}<p>{{ note }}</p>{% endif %}
+</div>

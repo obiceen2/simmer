@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Want to Cook · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title="Want to Cook" subtitle="Recipes you've saved for later." %}
+
+{% include "partials/empty_state.html" with emoji="📌" heading="Saving coming in Sprint 2" note="Recipes you save will be collected here." %}
+{% endblock %}

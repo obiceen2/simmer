@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.title }} · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title=recipe.title subtitle=recipe.cuisine %}
+
+<article class="recipe-detail">
+    {% if recipe.category %}<p class="muted">Category: {{ recipe.category.name }}</p>{% endif %}
+
+    {% if recipe.description %}<p>{{ recipe.description }}</p>{% endif %}
+
+    <h2>Ingredients</h2>
+    {% if recipe.ingredients %}
+    <p class="ingredients">{{ recipe.ingredients|linebreaksbr }}</p>
+    {% else %}
+    <p class="muted">No ingredients listed yet.</p>
+    {% endif %}
+
+    {% if recipe.source_url %}
+    <p><a class="btn btn-secondary" href="{{ recipe.source_url }}" target="_blank" rel="noopener">Original source ↗</a></p>
+    {% endif %}
+
+    <div class="recipe-actions">
+        <button class="btn btn-primary" disabled>Save to Want to Cook</button>
+        <button class="btn btn-secondary" disabled>I Made This</button>
+        <p class="hero-note">Actions become live in Sprints 2-3.</p>
+    </div>
+</article>
+{% endblock %}
