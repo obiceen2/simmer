@@ -6,7 +6,15 @@
 {% include "partials/page_header.html" with title=recipe.title subtitle=recipe.cuisine %}
 
 <article class="recipe-detail">
-    {% if recipe.category %}<p class="muted">Category: {{ recipe.category.name }}</p>{% endif %}
+    {% if recipe.image %}<img class="recipe-hero" src="{{ recipe.image.url }}" alt="{{ recipe.title }}">{% endif %}
+
+    <div class="recipe-meta">
+        {% if recipe.category %}<span class="badge">{{ recipe.category.name }}</span>{% endif %}
+        <span class="muted">
+            {% if recipe.average_rating %}⭐ {{ recipe.average_rating }}/10 average{% else %}Not yet rated{% endif %}
+            · cooked {{ recipe.times_cooked }}×
+        </span>
+    </div>
 
     {% if recipe.description %}<p>{{ recipe.description }}</p>{% endif %}
 
@@ -22,9 +30,20 @@
     {% endif %}
 
     <div class="recipe-actions">
-        <button class="btn btn-primary" disabled>Save to Want to Cook</button>
-        <button class="btn btn-secondary" disabled>I Made This</button>
-        <p class="hero-note">Actions become live in Sprints 2-3.</p>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'recipes:toggle_save' recipe.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit" class="btn {% if saved %}btn-secondary{% else %}btn-primary{% endif %}">
+                {% if saved %}✓ Saved to Want to Cook{% else %}Save to Want to Cook{% endif %}
+            </button>
+        </form>
+        <a class="btn btn-primary" href="{% url 'cooks:create' recipe.pk %}">I Made This</a>
+        <a class="btn btn-secondary" href="{% url 'cooks:rank_add' recipe.pk %}">Rank this recipe</a>
+        {% if user_logged_count %}<p class="muted">You've cooked this {{ user_logged_count }}×.</p>{% endif %}
+        {% else %}
+        <a class="btn btn-primary" href="{% url 'login' %}?next={{ request.path }}">Log in to save & log cooks</a>
+        {% endif %}
     </div>
 </article>
 {% endblock %}

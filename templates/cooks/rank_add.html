@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Rank {{ recipe.title }} · Simmer{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    {% include "partials/page_header.html" with title="Rank this recipe" subtitle=recipe.title %}
+    <p class="muted">Pick a category and where this recipe ranks. 1 = your best.
+       {% if existing_count %}You currently have {{ existing_count }} recipe(s) ranked in this category.{% endif %}</p>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Add to ranking</button>
+        <a class="btn btn-secondary" href="{% url 'recipes:detail' recipe.pk %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

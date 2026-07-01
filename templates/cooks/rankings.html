@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}My rankings · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title="My rankings" subtitle="Your best recipes, by category." %}
+
+{% if by_category %}
+{% for category, items in by_category.items %}
+<div class="ranking-block">
+    <div class="ranking-head">
+        <h2>{{ category.name }}</h2>
+        <a class="btn btn-secondary" href="{% url 'cooks:ranking_editor' category.slug %}">Edit</a>
+    </div>
+    {% if items %}
+    <p class="muted">🏆 Top recipe: <strong>{{ items.0.recipe.title }}</strong> ({{ items.0.score }})</p>
+    <ol class="ranking-list">
+        {% for item in items %}
+        <li>
+            <a href="{% url 'recipes:detail' item.recipe.pk %}">{{ item.recipe.title }}</a>
+            <span class="score">{{ item.score }}</span>
+            {% if item.recipe.average_rating %}<span class="muted">avg {{ item.recipe.average_rating }}</span>{% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+    {% endif %}
+</div>
+{% endfor %}
+{% else %}
+{% include "partials/empty_state.html" with emoji="🏆" heading="No rankings yet" note="Open a recipe and choose 'Rank this recipe' to start." %}
+<p style="text-align:center;"><a class="btn btn-primary" href="{% url 'recipes:list' %}">Browse recipes</a></p>
+{% endif %}
+{% endblock %}

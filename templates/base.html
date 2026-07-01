@@ -10,12 +10,20 @@
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="{% url 'core:landing' %}">🍳 Simmer</a>
+            <a class="brand" href="{% if user.is_authenticated %}{% url 'core:home' %}{% else %}{% url 'core:landing' %}{% endif %}">🍳 Simmer</a>
             <nav class="main-nav">
+                {% if user.is_authenticated %}
                 <a href="{% url 'core:home' %}" class="{% if request.path == '/home/' %}active{% endif %}">Home</a>
-                <a href="{% url 'core:search' %}" class="{% if request.path == '/search/' %}active{% endif %}">Search</a>
-                <a href="{% url 'core:profile' %}" class="{% if request.path == '/profile/' %}active{% endif %}">Profile</a>
+                <a href="{% url 'recipes:list' %}" class="{% if '/recipes' in request.path %}active{% endif %}">Search</a>
+                <a href="{% url 'cooks:rankings' %}" class="{% if '/cooks/rankings' in request.path %}active{% endif %}">Rankings</a>
+                <a href="{% url 'accounts:my_profile' %}" class="{% if '/accounts/u/' in request.path %}active{% endif %}">Profile</a>
                 <a href="{% url 'core:settings' %}" class="{% if request.path == '/settings/' %}active{% endif %}">Settings</a>
+                <form method="post" action="{% url 'logout' %}" class="nav-logout">{% csrf_token %}<button type="submit" class="linklike">Log out</button></form>
+                {% else %}
+                <a href="{% url 'recipes:list' %}">Browse</a>
+                <a href="{% url 'login' %}">Log in</a>
+                <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-sm">Sign up</a>
+                {% endif %}
             </nav>
         </div>
     </header>
@@ -34,7 +42,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <span>Simmer · Sprint 0 skeleton · for development only</span>
+            <span>Simmer · development build</span>
         </div>
     </footer>
 </body>

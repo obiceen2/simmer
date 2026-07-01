@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ category.name }} ranking · Simmer{% endblock %}
+
+{% block content %}
+{% include "partials/page_header.html" with title=category.name subtitle="Reorder to adjust scores. #1 is your top recipe." %}
+
+{% if items %}
+<ol class="ranking-list editor">
+    {% for item in items %}
+    <li>
+        <span class="rank-num">{{ item.position }}</span>
+        <span class="rank-title">
+            <a href="{% url 'recipes:detail' item.recipe.pk %}">{{ item.recipe.title }}</a>
+            {% if forloop.first %}<span class="badge">Top</span>{% endif %}
+        </span>
+        <span class="score">{{ item.score }}</span>
+        <span class="rank-controls">
+            <form method="post" action="{% url 'cooks:rank_move' item.pk 'up' %}">{% csrf_token %}<button class="btn-icon" {% if forloop.first %}disabled{% endif %}>▲</button></form>
+            <form method="post" action="{% url 'cooks:rank_move' item.pk 'down' %}">{% csrf_token %}<button class="btn-icon" {% if forloop.last %}disabled{% endif %}>▼</button></form>
+            <form method="post" action="{% url 'cooks:rank_remove' item.pk %}">{% csrf_token %}<button class="btn-icon danger">✕</button></form>
+        </span>
+    </li>
+    {% endfor %}
+</ol>
+{% else %}
+{% include "partials/empty_state.html" with emoji="🍽️" heading="Nothing ranked here yet" note="Add recipes to this category from any recipe page." %}
+{% endif %}
+
+<p><a class="btn btn-secondary" href="{% url 'cooks:rankings' %}">← All rankings</a></p>
+{% endblock %}

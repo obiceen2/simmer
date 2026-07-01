@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Delete cook log · Simmer{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    {% include "partials/page_header.html" with title="Delete this cook log?" %}
+    <p>You're about to delete your cook log for <strong>{{ log.recipe.title }}</strong>
+       ({{ log.cooked_at|date:"M j, Y" }}). This can't be undone.</p>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Yes, delete</button>
+        <a class="btn btn-secondary" href="{% url 'accounts:my_profile' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

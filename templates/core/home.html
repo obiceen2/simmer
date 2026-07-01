@@ -3,7 +3,47 @@
 {% block title %}Home · Simmer{% endblock %}
 
 {% block content %}
-{% include "partials/page_header.html" with title="Home" subtitle="Your feed will live here." %}
+{% include "partials/page_header.html" with title="Welcome back" subtitle="Your kitchen at a glance." %}
 
-{% include "partials/empty_state.html" with emoji="📰" heading="Feed coming in Sprint 6" note="Once you follow people, their cooks will show up here in a chronological feed." %}
+<div class="dashboard-actions">
+    <a class="btn btn-primary" href="{% url 'recipes:list' %}">Find a recipe</a>
+    <a class="btn btn-secondary" href="{% url 'cooks:rankings' %}">My rankings</a>
+    <a class="btn btn-secondary" href="{% url 'core:want_to_cook' %}">Want to Cook</a>
+</div>
+
+<section class="profile-section">
+    <h2>Your top recipes</h2>
+    {% if top_rankings %}
+    <ul class="ranking-list">
+        {% for r in top_rankings %}
+        <li>
+            <span>🏆 {{ r.category.name }}</span>
+            <a href="{% url 'recipes:detail' r.recipe.pk %}">{{ r.recipe.title }}</a>
+            <span class="score">{{ r.score }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">No rankings yet — cook something and rank it.</p>
+    {% endif %}
+</section>
+
+<section class="profile-section">
+    <h2>Recent cooks</h2>
+    {% if recent_cooks %}
+    <div class="feature-grid">
+        {% for log in recent_cooks %}
+        <div class="card cook-card">
+            {% if log.photo %}<img class="cook-photo" src="{{ log.photo.url }}" alt="{{ log.recipe.title }}">{% endif %}
+            <h3 class="card-title"><a href="{% url 'recipes:detail' log.recipe.pk %}">{{ log.recipe.title }}</a></h3>
+            <p class="card-body">{% if log.rating %}⭐ {{ log.rating }}/10 · {% endif %}{{ log.cooked_at|date:"M j" }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    {% include "partials/empty_state.html" with emoji="🍳" heading="No cooks yet" note="Hit 'I Made This' on any recipe to start your history." %}
+    {% endif %}
+</section>
+
+<p class="hero-note">A social feed of friends' cooks arrives in Sprint 6.</p>
 {% endblock %}

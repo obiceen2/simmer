@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{% if editing %}Edit cook log{% else %}I Made This{% endif %} · Simmer{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    {% include "partials/page_header.html" with title=recipe.title subtitle="Log your cook" %}
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">{% if editing %}Save changes{% else %}Log it{% endif %}</button>
+        <a class="btn btn-secondary" href="{% url 'recipes:detail' recipe.pk %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

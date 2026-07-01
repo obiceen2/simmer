@@ -61,5 +61,17 @@ class Recipe(models.Model):
     def get_absolute_url(self):
         return reverse("recipes:detail", args=[self.pk])
 
+    @property
+    def average_rating(self):
+        """Average of all users' cook-log ratings for this recipe."""
+        from django.db.models import Avg
+
+        result = self.cook_logs.aggregate(avg=Avg("rating"))["avg"]
+        return round(result, 1) if result is not None else None
+
+    @property
+    def times_cooked(self):
+        return self.cook_logs.count()
+
     def __str__(self):
         return self.title

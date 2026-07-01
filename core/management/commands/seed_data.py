@@ -126,7 +126,11 @@ class Command(BaseCommand):
     def _make_user(self, username, display_name, email):
         user, created = User.objects.get_or_create(
             username=username,
-            defaults={"display_name": display_name, "email": email},
+            defaults={
+                "display_name": display_name,
+                "email": email,
+                "onboarding_complete": True,
+            },
         )
         if created:
             user.set_password("password123")

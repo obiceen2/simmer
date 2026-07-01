@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · Simmer{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    {% include "partials/page_header.html" with title="Log in" subtitle="Welcome back." %}
+
+    {% if form.errors %}
+    <div class="alert alert-error">Your username/email and password didn't match. Please try again.</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <div class="auth-social">
+        <button class="btn btn-secondary" disabled>Continue with Google</button>
+        <button class="btn btn-secondary" disabled>Continue with Apple</button>
+        <p class="hero-note">Social login needs provider credentials — see README.</p>
+    </div>
+
+    <p class="auth-links">
+        <a href="{% url 'password_reset' %}">Forgot password?</a>
+        &middot;
+        <a href="{% url 'accounts:signup' %}">Create an account</a>
+    </p>
+</div>
+{% endblock %}

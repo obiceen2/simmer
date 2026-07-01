@@ -1,39 +1,52 @@
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
 
-from recipes.models import Recipe
+from cooks.models import CategoryRanking
 
 
 def landing(request):
+    if request.user.is_authenticated:
+        return redirect("core:home")
     return render(request, "core/landing.html")
 
 
+@login_required
 def home(request):
-    """Placeholder feed destination (real feed: Sprint 6)."""
-    return render(request, "core/home.html")
+    """Personal dashboard. The social feed proper arrives in Sprint 6."""
+    recent_cooks = (
+        request.user.cook_logs.select_related("recipe").all()[:6]
+    )
+    top_rankings = (
+        CategoryRanking.objects.filter(user=request.user, position=1)
+        .select_related("category", "recipe")
+        .order_by("category__name")
+    )
+    context = {
+        "recent_cooks": recent_cooks,
+        "top_rankings": top_rankings,
+    }
+    return render(request, "core/home.html", context)
 
 
 def search(request):
-    """Placeholder recipe search (real search: Sprint 2).
-
-    Shows a few sample recipes so the page isn't empty during development.
-    """
-    recipes = Recipe.objects.all()[:12]
-    return render(request, "core/search.html", {"recipes": recipes})
+    """Back-compat redirect; search now lives in the recipes app."""
+    return redirect("recipes:list")
 
 
+@login_required
 def profile(request):
-    """Placeholder profile (real profile/history/rankings: Sprints 3-5)."""
-    return render(request, "core/profile.html")
+    return redirect("accounts:my_profile")
 
 
+@login_required
 def settings_page(request):
-    """Placeholder settings (real account controls: Sprints 7 & 9)."""
     return render(request, "core/settings.html")
 
 
+@login_required
 def want_to_cook(request):
-    """Placeholder saved-recipes list (real save flow: Sprint 2)."""
-    return render(request, "core/want_to_cook.html")
+    recipes = request.user.want_to_cook.select_related("category").all()
+    return render(request, "core/want_to_cook.html", {"recipes": recipes})
 
 
 def handler404(request, exception):

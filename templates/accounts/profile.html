@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile_user.display_name|default:profile_user.username }} · Simmer{% endblock %}
+
+{% block content %}
+<div class="profile-head">
+    {% if profile_user.avatar %}
+    <img class="avatar" src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}">
+    {% else %}
+    <div class="avatar avatar-placeholder">{{ profile_user.username|first|upper }}</div>
+    {% endif %}
+    <div>
+        <h1>{{ profile_user.display_name|default:profile_user.username }}</h1>
+        <p class="muted">@{{ profile_user.username }}</p>
+        {% if profile_user.bio %}<p>{{ profile_user.bio }}</p>{% endif %}
+    </div>
+</div>
+
+<div class="profile-stats">
+    <div class="stat"><span class="stat-num">{{ profile_user.cook_count }}</span><span class="stat-label">Cooks</span></div>
+    <div class="stat"><span class="stat-num">{{ profile_user.follower_count }}</span><span class="stat-label">Followers</span></div>
+    <div class="stat"><span class="stat-num">{{ profile_user.following_count }}</span><span class="stat-label">Following</span></div>
+</div>
+
+{% if is_own_profile %}
+<p>
+    <a class="btn btn-secondary" href="{% url 'accounts:profile_edit' %}">Edit profile</a>
+    <a class="btn btn-primary" href="{% url 'cooks:rankings' %}">My rankings</a>
+</p>
+{% endif %}
+
+<section class="profile-section">
+    <h2>Rankings</h2>
+    {% if rankings_by_category %}
+    {% for category, items in rankings_by_category.items %}
+    <div class="ranking-block">
+        <h3>{{ category.name }}
+            {% if items %}<span class="badge">Top: {{ items.0.recipe.title }}</span>{% endif %}
+        </h3>
+        <ol class="ranking-list">
+            {% for item in items %}
+            <li>
+                <a href="{% url 'recipes:detail' item.recipe.pk %}">{{ item.recipe.title }}</a>
+                <span class="score">{{ item.score }}</span>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+    {% endfor %}
+    {% else %}
+    {% include "partials/empty_state.html" with emoji="🏆" heading="No rankings yet" note="Cook something and rank it to start building category rankings." %}
+    {% endif %}
+</section>
+
+<section class="profile-section">
+    <h2>Cook history</h2>
+    {% if cook_logs %}
+    <div class="feature-grid">
+        {% for log in cook_logs %}
+        <div class="card cook-card">
+            {% if log.photo %}<img class="cook-photo" src="{{ log.photo.url }}" alt="{{ log.recipe.title }}">{% endif %}
+            <h3 class="card-title"><a href="{% url 'recipes:detail' log.recipe.pk %}">{{ log.recipe.title }}</a></h3>
+            <p class="card-body">
+                {% if log.rating %}⭐ {{ log.rating }}/10 · {% endif %}{{ log.cooked_at|date:"M j, Y" }}
+            </p>
+            {% if log.notes %}<p class="card-body">{{ log.notes|truncatewords:20 }}</p>{% endif %}
+            {% if is_own_profile %}
+            <p>
+                <a href="{% url 'cooks:edit' log.pk %}">Edit</a> ·
+                <a href="{% url 'cooks:delete' log.pk %}">Delete</a>
+            </p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    {% include "partials/empty_state.html" with emoji="🍽️" heading="No cooks logged yet" note="Find a recipe and hit 'I Made This' to start your history." %}
+    {% endif %}
+</section>
+{% endblock %}

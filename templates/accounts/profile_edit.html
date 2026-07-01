@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Edit profile · Simmer{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    {% include "partials/page_header.html" with title="Edit profile" %}
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a class="btn btn-secondary" href="{% url 'accounts:my_profile' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

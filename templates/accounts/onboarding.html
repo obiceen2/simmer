@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Set up your profile · Simmer{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    {% include "partials/page_header.html" with title="Set up your profile" subtitle="Tell us a little about you." %}
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Finish setup</button>
+    </form>
+</div>
+{% endblock %}
